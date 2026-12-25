@@ -48,11 +48,9 @@ app.use(session({
     }
 }));
 
-
-// app.get("/", (req, res) => {
-//     res.send("Welcome to SkillLoop API");
-// });
-
+app.get("/", (req, res) => {
+    res.send("SkillLoop Backend is Running!");
+});
 app.use(authRouter);
 app.use(userRouter);
 app.use(skillRouter);
