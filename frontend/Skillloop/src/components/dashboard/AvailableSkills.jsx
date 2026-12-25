@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { getId } from './GetId.js';
+import { getId } from "./getId.js";
 import CreateSkillForm from './CreateSkillForm.jsx';
 
 

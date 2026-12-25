@@ -13,7 +13,7 @@ import IncomingRequests from "./IncomingRequests";
 import ConnectionsSection from "./ConnectionsSection";
 import DashboardHeader from './DashboardHeader';
 import Navbar from "./Navbar.jsx";
-import { getId } from './GetId.js';
+import { getId } from "./getId.js";
 import DashboardOverview from "./DashboardOverview.jsx";
 import MeetingInvitations from "./MeetingInvitations.jsx";
 import ConfirmedMeetings from './ConfirmedMeetings';

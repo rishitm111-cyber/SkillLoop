@@ -1,5 +1,5 @@
 import React from 'react';
-import { getId } from './GetId.js';
+import { getId } from "./getId.js";
 
 const OfferedSkills = (props) => {
   return (

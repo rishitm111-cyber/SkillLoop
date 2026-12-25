@@ -39,11 +39,11 @@ app.use(session({
     resave: false,
     saveUninitialized: false,
     cookie: {
-        secure: false,
+        secure: true,
         // Enable only for HTTPS
         httpOnly:true,
         // Prevent client-side access to cookies
-        sameSite: 'strict'
+        sameSite: 'none'
         // Mitigate CSRF attacks
     }
 }));
