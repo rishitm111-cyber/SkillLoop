@@ -29,8 +29,14 @@ mongoose.connect(process.env.MONGO_URL,{
 
 const allowedOrigins = [
     "http://localhost:5173",
+    "https://skill-loop-liard.vercel.app",
     "https://skill-loop-4i7f555jp-skill-loop3.vercel.app"
 ];
+
+app.use(cors({
+    origin: allowedOrigins,
+    credentials: true
+}));
 
 app.use(cors({
     origin: allowedOrigins,
