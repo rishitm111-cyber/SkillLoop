@@ -1,12 +1,13 @@
+
 const Connection = require("../models/connection");
 const Skill = require("../models/skill");
 const User = require("../models/user");
 
 exports.addSkill = (req, res, next) => {
     const skill = req.body.name;
-    const description=req.body.description;
+    const description = req.body.description;
 
-    Skill.create({ name: skill, description:description })
+    Skill.create({ name: skill, description: description })
         .then((skill) => {
             return res.status(201).json({
                 message: "Skill added successfully",
@@ -20,6 +21,7 @@ exports.addSkill = (req, res, next) => {
             });
         });
 };
+
 
 exports.getSkills = (req, res, next) => {
     Skill.find()
@@ -36,127 +38,125 @@ exports.getSkills = (req, res, next) => {
         });
 };
 
+
 exports.addOfferedSkill = (req, res, next) => {
     const userId = req.session.user.id;
     const skillId = req.body.skillId;
-    Skill.findById(skillId).then((skill)=>{
-        if(!skill){
+
+    Skill.findById(skillId).then((skill) => {
+        if (!skill) {
             return res.status(404).json({
                 message: "skill not found"
             });
         }
-        
+
         User.findById(userId)
-        .then((user) => {
-            if (!user) {
-                return res.status(404).json({
-                    message: "User not found"
-                });
-            }
-            const alreadyAdded = user.skillsOffered.some((id) => {
-                return id.toString() === skillId.toString();
-            });
-            if(alreadyAdded){
-                return res.status(500).json({
-                    message: "skill already added",
-                });
-            }
-            user.skillsOffered.push(skillId);
-
-            user.save()
-                .then(() => {
-                    return res.status(200).json({
-                        message: "Offered skill added successfully",
-                        user
+            .then((user) => {
+                if (!user) {
+                    return res.status(404).json({
+                        message: "User not found"
                     });
-                })
-                .catch((err) => {
+                }
+
+                const alreadyAdded = user.skillsOffered.some((id) => {
+                    return id.toString() === skillId.toString();
+                });
+
+                if (alreadyAdded) {
                     return res.status(500).json({
-                        message: "Error saving user",
-                        error: err.message
+                        message: "skill already added",
                     });
+                }
+
+                user.skillsOffered.push(skillId);
+
+                user.save()
+                    .then(() => {
+                        return res.status(200).json({
+                            message: "Offered skill added successfully",
+                            user
+                        });
+                    })
+                    .catch((err) => {
+                        return res.status(500).json({
+                            message: "Error saving user",
+                            error: err.message
+                        });
+                    });
+            })
+            .catch((err) => {
+                return res.status(500).json({
+                    message: "Error finding user",
+                    error: err.message
                 });
-        })
-        .catch((err) => {
-            return res.status(500).json({
-                message: "Error finding user",
-                error: err.message
             });
-        });
-    }) .catch((err) => {
-
+    }).catch((err) => {
         return res.status(500).json({
-
             message: "Error finding skill",
-
             error: err.message
-
         });
-
     });
-    
 };
 
 
 exports.addWantedSkill = (req, res, next) => {
     const userId = req.session.user.id;
     const skillId = req.body.skillId;
-    Skill.findById(skillId).then((skill)=>{
-        if(!skill){
+
+    Skill.findById(skillId).then((skill) => {
+        if (!skill) {
             return res.status(404).json({
                 message: "skill not found"
             });
         }
 
-    User.findById(userId)
-        .then((user) => {
-            if (!user) {
-                return res.status(404).json({
-                    message: "User not found"
-                });
-            }
-            const alreadyAdded = user.skillsWanted.some((id) => {
-                return id.toString() === skillId.toString();
-            });
-            if(alreadyAdded){
-                return res.status(500).json({
-                    message: "skill already added",
-                });
-            }
-            user.skillsWanted.push(skillId);
-
-            user.save()
-                .then(() => {
-                    return res.status(200).json({
-                        message: "Wanted skill added successfully",
-                        user
+        User.findById(userId)
+            .then((user) => {
+                if (!user) {
+                    return res.status(404).json({
+                        message: "User not found"
                     });
-                })
-                .catch((err) => {
+                }
+
+                const alreadyAdded = user.skillsWanted.some((id) => {
+                    return id.toString() === skillId.toString();
+                });
+
+                if (alreadyAdded) {
                     return res.status(500).json({
-                        message: "Error saving user",
-                        error: err.message
+                        message: "skill already added",
                     });
+                }
+
+                user.skillsWanted.push(skillId);
+
+                user.save()
+                    .then(() => {
+                        return res.status(200).json({
+                            message: "Wanted skill added successfully",
+                            user
+                        });
+                    })
+                    .catch((err) => {
+                        return res.status(500).json({
+                            message: "Error saving user",
+                            error: err.message
+                        });
+                    });
+            })
+            .catch((err) => {
+                return res.status(500).json({
+                    message: "Error finding user",
+                    error: err.message
                 });
-        })
-        .catch((err) => {
-            return res.status(500).json({
-                message: "Error finding user",
-                error: err.message
             });
-        });}) .catch((err) => {
-
+    }).catch((err) => {
         return res.status(500).json({
-
             message: "Error finding skill",
-
             error: err.message
-
         });
-
     });
 };
-
 
 
 exports.removeOfferedSkill = (req, res, next) => {
@@ -211,7 +211,6 @@ exports.removeOfferedSkill = (req, res, next) => {
             });
         });
 };
-
 
 
 exports.removeWantedSkill = (req, res, next) => {
@@ -299,7 +298,7 @@ exports.getMatches = (req, res, next) => {
                     { skillsWanted: { $in: user.skillsOffered } }
                 ]
             })
-            .select("_id name bio userType skillsOffered skillsWanted")
+            .select("_id name bio skillsOffered skillsWanted")
             .then(async (users) => {
 
                 // Generate matches with matching skill IDs
@@ -397,7 +396,6 @@ exports.getMatches = (req, res, next) => {
 };
 
 
-
 exports.getPendingRequests = async (req, res) => {
 
     const userId = req.session.user.id;
@@ -411,4 +409,3 @@ exports.getPendingRequests = async (req, res) => {
         requests
     });
 };
-

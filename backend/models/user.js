@@ -1,30 +1,30 @@
-const mongoose=require('mongoose');
 
-const userSchema=mongoose.Schema({
-    email:{
-        type:String,
-        required:true,
-        unique:true
-    },
-    password:{
-        type:String,
-        required:true
-    },
-    userType:{
+const mongoose = require('mongoose');
+
+const userSchema = mongoose.Schema({
+    email: {
         type: String,
-        enum: ['guest', 'host'],
         required: true,
+        unique: true
     },
-    name:{
+
+    password: {
+        type: String,
+        required: true
+    },
+
+    name: {
         type: String,
         required: true,
         trim: true
     },
-    bio:{
+
+    bio: {
         type: String,
-        default:"",
+        default: "",
         trim: true
     },
+
     skillsOffered: [
         {
             type: mongoose.Schema.Types.ObjectId,
@@ -34,7 +34,7 @@ const userSchema=mongoose.Schema({
 
     skillsWanted: [
         {
-          type: mongoose.Schema.Types.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Skill"
         }
     ]
@@ -47,8 +47,6 @@ userSchema.set("toJSON", {
     }
 });
 
-const User=mongoose.model('User',userSchema);
+const User = mongoose.model('User', userSchema);
 
-module.exports=User;
-
-
+module.exports = User;

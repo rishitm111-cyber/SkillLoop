@@ -1,3 +1,4 @@
+
 const Connection = require("../models/connection");
 const User = require("../models/user");
 const mongoose = require("mongoose");
@@ -54,8 +55,6 @@ exports.sendConnectionRequest = async (req, res) => {
 };
 
 
-
-
 exports.acceptConnectionRequest = async (req, res) => {
 
     const connectionID = req.body.connectionId;
@@ -89,10 +88,6 @@ exports.acceptConnectionRequest = async (req, res) => {
         connection
     });
 };
-
-
-
-
 
 
 exports.rejectConnectionRequest = async (req, res) => {
@@ -129,32 +124,36 @@ exports.rejectConnectionRequest = async (req, res) => {
     });
 };
 
+
 exports.getMyConnections = async (req, res, next) => {
+
     const userId = req.session.user.id;
-  
+
     const connection = await Connection.find({
-      $or: [
-        { sender: userId },
-        { receiver: userId }
-      ],
-      status: "Accepted"
+        $or: [
+            { sender: userId },
+            { receiver: userId }
+        ],
+        status: "Accepted"
     })
-      .populate("sender", "name bio userType")
-      .populate("receiver", "name bio userType");
-  
+        .populate("sender", "name bio")
+        .populate("receiver", "name bio");
+
     return res.status(200).json({
-      connection
+        connection
     });
-  };
+};
+
 
 exports.getPendingRequests = async (req, res) => {
+
     try {
         const userId = req.session.user.id;
 
         const requests = await Connection.find({
             receiver: userId,
             status: "Pending"
-        }).populate("sender", "name bio userType");
+        }).populate("sender", "name bio");
 
         return res.status(200).json({
             message: "Pending connection requests fetched successfully",
@@ -171,27 +170,30 @@ exports.getPendingRequests = async (req, res) => {
 
 
 exports.getMySentRequests = async (req, res) => {
-    try {
-      const userId = req.session.user.id;
-  
-      const requests = await Connection.find({
-        sender: userId,
-        status: "Pending"
-      });
-  
-      return res.status(200).json({
-        requests
-      });
-  
-    } catch (error) {
-      return res.status(500).json({
-        message: "Error fetching sent requests",
-        error: error.message
-      });
-    }
-  };
 
-  exports.updateMeetingLink = async (req, res) => {
+    try {
+        const userId = req.session.user.id;
+
+        const requests = await Connection.find({
+            sender: userId,
+            status: "Pending"
+        });
+
+        return res.status(200).json({
+            requests
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: "Error fetching sent requests",
+            error: error.message
+        });
+    }
+};
+
+
+exports.updateMeetingLink = async (req, res) => {
+
     try {
         const { connectionId, meetingLink } = req.body;
         const userId = req.session.user.id;

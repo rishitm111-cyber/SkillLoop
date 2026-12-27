@@ -1,3 +1,4 @@
+
 const User = require("../models/user");
 const Connection = require("../models/connection");
 
@@ -11,8 +12,7 @@ exports.getDashboard = async (req, res, next) => {
     const users = await User.find({
         _id: { $ne: userId },
         skillsOffered: { $in: user.skillsWanted }
-    }).select("_id name bio userType skillsOffered skillsWanted");
-
+    }).select("_id name bio skillsOffered skillsWanted");
 
 
     const matches = users.filter((candidate) => {
@@ -29,10 +29,11 @@ exports.getDashboard = async (req, res, next) => {
 
     });
 
+
     const pendingRequests = await Connection.find({
         receiver: userId,
         status: "Pending"
-    }).populate("sender", "name bio userType");
+    }).populate("sender", "name bio");
 
 
     const connections = await Connection.find({
@@ -43,11 +44,11 @@ exports.getDashboard = async (req, res, next) => {
         status: "Accepted"
     });
 
-    return res.status(200).json({
-       user,
-        matches,
-pendingRequests,
-connections
 
+    return res.status(200).json({
+        user,
+        matches,
+        pendingRequests,
+        connections
     });
 };
