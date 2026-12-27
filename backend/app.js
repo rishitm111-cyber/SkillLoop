@@ -6,6 +6,7 @@ require('dotenv').config();
 const mongoose=require('mongoose');
 
 const app = express();
+app.set('trust proxy', 1);
 
 const userRouter=require('./routes/userRouter');
 const authRouter=require('./routes/authRouter');
@@ -33,10 +34,7 @@ const allowedOrigins = [
     "https://skill-loop-4i7f555jp-skill-loop3.vercel.app"
 ];
 
-app.use(cors({
-    origin: allowedOrigins,
-    credentials: true
-}));
+
 
 app.use(cors({
     origin: allowedOrigins,
@@ -44,6 +42,7 @@ app.use(cors({
 }));
 
 app.use(express.json());
+
 
 app.use(session({
     secret:process.env.secret,
