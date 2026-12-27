@@ -3,15 +3,22 @@ const User = require('../models/user');
 const bcrypt = require('bcryptjs');
 const { check, validationResult } = require("express-validator");
 
+// LOGIN
 exports.getLogin = (req, res, next) => {
-    console.log("login");
+    res.json({
+        message: "Login route is working"
+    });
 };
 
 exports.postLogin = async (req, res, next) => {
     const { email, password } = req.body;
 
     try {
-        const validUser = await User.findOne({ email });
+        const normalizedEmail = email?.trim().toLowerCase();
+
+        const validUser = await User.findOne({
+            email: normalizedEmail
+        });
 
         if (!validUser) {
             return res.status(422).json({
@@ -19,7 +26,10 @@ exports.postLogin = async (req, res, next) => {
             });
         }
 
-        const match = await bcrypt.compare(password, validUser.password);
+        const match = await bcrypt.compare(
+            password,
+            validUser.password
+        );
 
         if (!match) {
             return res.status(422).json({
@@ -44,13 +54,14 @@ exports.postLogin = async (req, res, next) => {
         });
 
     } catch (err) {
-        res.status(500).json({
+        return res.status(500).json({
             message: "Login failed",
             error: err.message
         });
     }
 };
 
+// LOGOUT
 exports.postlogout = (req, res, next) => {
     req.session.destroy((err) => {
         if (err) {
@@ -65,6 +76,7 @@ exports.postlogout = (req, res, next) => {
     });
 };
 
+// SIGNUP
 exports.postsignUp = [
     check("name")
         .trim()
@@ -115,7 +127,11 @@ exports.postsignUp = [
         const { email, password, name, bio } = req.body;
 
         try {
-            const existingUser = await User.findOne({ email });
+            const normalizedEmail = email.trim().toLowerCase();
+
+            const existingUser = await User.findOne({
+                email: normalizedEmail
+            });
 
             if (existingUser) {
                 return res.status(422).json({
@@ -126,19 +142,23 @@ exports.postsignUp = [
             const hashedPassword = await bcrypt.hash(password, 12);
 
             const user = await User.create({
-                email,
+                email: normalizedEmail,
                 password: hashedPassword,
                 name,
                 bio
             });
 
-            res.status(201).json({
+            return res.status(201).json({
                 message: "User registered successfully",
-                user
+                user: {
+                    id: user._id,
+                    name: user.name,
+                    email: user.email
+                }
             });
 
         } catch (err) {
-            res.status(500).json({
+            return res.status(500).json({
                 message: "Registration failed",
                 error: err.message
             });
