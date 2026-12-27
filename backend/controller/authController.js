@@ -36,6 +36,8 @@ exports.postLogin = async (req, res, next) => {
         };
 
         await req.session.save();
+        console.log("LOGIN SESSION ID:", req.sessionID);
+console.log("LOGIN SESSION USER:", req.session.user);
         return res.status(200).json({
             message: "Login successful",
             user: {

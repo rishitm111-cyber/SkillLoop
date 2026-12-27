@@ -1,5 +1,9 @@
  exports.isLoggedIn = (req, res, next) => {
+
+    console.log("PROFILE SESSION ID:", req.sessionID);
+    console.log("PROFILE SESSION USER:", req.session.user);
     if(req.session.user){
+
         next();
     }
     else{
